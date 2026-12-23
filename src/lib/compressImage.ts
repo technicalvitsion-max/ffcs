@@ -73,18 +73,18 @@ export const compressImageToDataUrl = (file: File): Promise<string> => {
           const compressed = compressImageElement(img, 800, 800, 0.6);
           resolve(compressed);
         } catch {
-          resolve(src);
+          reject(new Error("Could not process the selected photo. Please choose a different JPG or PNG image."));
         }
       };
 
       img.onerror = () => {
-        resolve(src);
+        reject(new Error("The selected file could not be decoded as an image. Please choose a standard JPG or PNG photo."));
       };
 
       img.src = src;
     };
 
-    reader.onerror = (err) => reject(err);
+    reader.onerror = () => reject(new Error("Could not read the selected photo. Please select it again."));
     reader.readAsDataURL(file);
   });
 };

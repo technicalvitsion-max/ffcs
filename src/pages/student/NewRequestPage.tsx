@@ -353,6 +353,10 @@ const NewRequestForm = () => {
                         src={previewUrl}
                         alt="Proof Preview"
                         className="w-28 h-28 object-cover rounded-xl border border-white/20 shadow-lg"
+                        onError={() => {
+                          handleRemoveFile();
+                          showAlert("This photo could not be opened. Please choose a valid JPG or PNG photo.", AlertType.DANGER);
+                        }}
                       />
                       <div className="absolute inset-0 bg-black/40 rounded-xl opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity pointer-events-none">
                         <span className="text-[10px] text-white font-bold uppercase tracking-wider">Preview</span>
